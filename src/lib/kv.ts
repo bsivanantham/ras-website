@@ -89,6 +89,7 @@ export type StoredPhoto = {
   caption: string;
   order: number;
   uploadedAt: string;
+  group?: string;
 };
 
 export type StoredMemorial = {
@@ -116,8 +117,10 @@ export type StoredNewsletter = {
 
 export type AuditEntry = {
   action: "create" | "update" | "delete";
-  resource: "announcements" | "events" | "directory" | "gallery" | "memorials";
+  resource: "announcements" | "events" | "directory" | "gallery" | "memorials" | "resources";
   userId: string;
+  source?: "panel" | "telegram";
+  actor?: string;
   detail: string;
   timestamp: string;
 };

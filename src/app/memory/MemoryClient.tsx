@@ -6,6 +6,7 @@ import { X, ChevronLeft, ChevronRight, Pencil, Heart } from "lucide-react";
 import type { StoredMemorial } from "@/lib/kv";
 import AdminBottomSheet from "@/components/admin/AdminBottomSheet";
 import MemorialManager from "@/components/admin/MemorialManager";
+import { storedFirst } from "@/lib/merge";
 
 // Shown when no admin-added tributes exist yet.
 export const seedMemorials: StoredMemorial[] = [
@@ -144,7 +145,7 @@ function TributeCard({ m, onOpen }: Readonly<{ m: StoredMemorial; onOpen: () => 
 }
 
 export default function MemoryClient({ kvMemorials, isAdmin }: Readonly<{ kvMemorials?: StoredMemorial[]; isAdmin?: boolean }>) {
-  const memorials: StoredMemorial[] = kvMemorials?.length ? kvMemorials : seedMemorials;
+  const memorials: StoredMemorial[] = storedFirst(kvMemorials, seedMemorials, (m) => m, (m) => m.createdAt);
   const total = memorials.length;
 
   const [lightbox, setLightbox] = useState<number | null>(null);

@@ -58,6 +58,7 @@ export const PhotoSchema = z.object({
   caption: z.string().min(1).max(300),
   order: z.number(),
   uploadedAt: z.string(),
+  group: z.string().max(200).optional(),
 });
 
 export const MemorialSchema = z.object({
