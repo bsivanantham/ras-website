@@ -4,9 +4,9 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import { ChevronLeft, ChevronRight, Download, CalendarDays, FileText, ExternalLink, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
-import { ICON_OPTIONS, BADGE_COLOURS } from "@/lib/iconMap";
 import type { StoredAnnouncement } from "@/lib/kv";
-import { announcements, CAROUSEL_SIZE, type Announcement, type Preview } from "@/data/announcements";
+import { announcements, CAROUSEL_SIZE, toAnnouncement, type Announcement, type Preview } from "@/data/announcements";
+import { storedFirst } from "@/lib/merge";
 
 const INTERVAL = 5000;
 
@@ -76,23 +76,15 @@ function PreviewPanel({ preview, onPlay, onStop }: Readonly<{ preview: Preview; 
   );
 }
 
-function fromKv(stored: StoredAnnouncement): Announcement {
-  return {
-    ...stored,
-    Icon: ICON_OPTIONS[stored.iconKey as keyof typeof ICON_OPTIONS] ?? FileText,
-    badgeColor: BADGE_COLOURS[stored.badgeColorKey] ?? "bg-blue-100 text-blue-700",
-  };
-}
-
 export default function AnnouncementsCarousel({
   items,
   kvItems,
   label = "Latest for Members",
 }: Readonly<{ items?: Announcement[]; kvItems?: StoredAnnouncement[]; label?: string }>) {
-  const resolved: Announcement[] = (kvItems?.length
-    ? kvItems.map(fromKv)
-    : (items ?? announcements)
-  ).slice(0, CAROUSEL_SIZE);
+  const resolved: Announcement[] = storedFirst(kvItems, items ?? announcements, toAnnouncement, (s) => s.createdAt).slice(
+    0,
+    CAROUSEL_SIZE,
+  );
 
   const [idx, setIdx] = useState(0);
   const [paused, setPaused] = useState(false);

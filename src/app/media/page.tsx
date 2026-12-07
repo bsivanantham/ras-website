@@ -5,6 +5,7 @@ import { ExternalLink } from "lucide-react";
 import GalleryClient from "@/app/gallery/GalleryClient";
 import SeychellesFlag from "@/components/SeychellesFlag";
 import { archivedAnnouncements } from "@/data/announcements";
+import { getAnnouncements } from "@/lib/kv";
 
 export const metadata: Metadata = {
   title: "Media & Press Coverage",
@@ -73,7 +74,8 @@ const newsArticles = [
 export default async function MediaPage() {
   const { userId } = await auth();
   const isLoggedIn = !!userId;
-  const pastAnnouncements = archivedAnnouncements("media", isLoggedIn).filter(
+  const storedAnnouncements = await getAnnouncements();
+  const pastAnnouncements = archivedAnnouncements("media", isLoggedIn, storedAnnouncements).filter(
     (a) => a.access === "public" || isLoggedIn
   );
 

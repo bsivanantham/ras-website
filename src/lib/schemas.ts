@@ -26,6 +26,7 @@ export const AnnouncementSchema = z.object({
   preview: PreviewSchema,
   order: z.number(),
   createdAt: z.string(),
+  archive: z.enum(["media", "ras", "ftc", "stc", "laws"]).optional(),
 });
 
 export const EventSchema = z.object({
@@ -57,6 +58,7 @@ export const PhotoSchema = z.object({
   caption: z.string().min(1).max(300),
   order: z.number(),
   uploadedAt: z.string(),
+  group: z.string().max(200).optional(),
 });
 
 export const MemorialSchema = z.object({
@@ -70,4 +72,16 @@ export const MemorialSchema = z.object({
   tribute: z.string().max(1000).nullable(),
   order: z.number(),
   createdAt: z.string(),
+});
+
+export const ResourceSchema = z.object({
+  id: z.string().min(1),
+  categoryId: z.enum(["ras", "ftc", "stc", "laws"]),
+  title: z.string().min(1).max(200),
+  description: z.string().min(1).max(1000),
+  type: z.enum(["PDF", "Image"]),
+  access: z.enum(["public", "member"]),
+  href: z.string().min(1),
+  date: z.string().max(100).optional(),
+  addedAt: z.string(),
 });

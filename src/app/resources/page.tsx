@@ -8,6 +8,8 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { archivedAnnouncements, type Announcement, type ArchiveTarget } from "@/data/announcements";
+import { getAnnouncements, getResources, type StoredResource } from "@/lib/kv";
+import { storedFirst } from "@/lib/merge";
 
 export const metadata: Metadata = {
   title: "Resources",
@@ -119,6 +121,11 @@ type Resource = {
   date?: string;
   summary?: ResourceSummaryGroup[];
 };
+// Documents added through the bot (stored in Blob) render like the built-in ones.
+function toStoredResourceCard(r: StoredResource): Resource {
+  return { title: r.title, description: r.description, type: r.type, access: r.access, href: r.href, date: r.date };
+}
+
 type Category = {
   id: ArchiveTarget;
   icon: React.ElementType;
@@ -264,6 +271,8 @@ function ResourceCategory({ category, showAll }: Readonly<{ category: Category; 
 export default async function ResourcesPage() {
   const { userId } = await auth();
   const isLoggedIn = !!userId;
+  const storedAnnouncements = await getAnnouncements();
+  const storedResources = await getResources();
 
   return (
     <div className="flex flex-col">
@@ -295,7 +304,15 @@ export default async function ResourcesPage() {
       <section className="py-12 bg-[#EFF4FF]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
           {categories.map((category) => {
-            const resources = [...archivedAnnouncements(category.id, isLoggedIn).map(toResource), ...category.resources];
+            const resources = [
+              ...archivedAnnouncements(category.id, isLoggedIn, storedAnnouncements).map(toResource),
+              ...storedFirst(
+                storedResources?.filter((r) => r.categoryId === category.id),
+                category.resources,
+                toStoredResourceCard,
+                (r) => r.addedAt,
+              ),
+            ];
             return resources.length > 0 && (
               <ResourceCategory key={category.id} category={{ ...category, resources }} showAll={isLoggedIn} />
             );

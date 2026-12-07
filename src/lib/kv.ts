@@ -1,10 +1,16 @@
 import { put, list, del } from "@vercel/blob";
+import type { ArchiveTarget } from "@/data/announcements";
 
 // Vercel Blob-backed key-value store.
 // JSON data files are stored at ras-data/<key>.json in the Blob store.
 // Gallery images are stored at their own paths (handled by the gallery API route).
 
-const DATA_PREFIX = "ras-data/";
+// Only production touches live data; local and preview runs use a separate prefix.
+export function dataPrefix(vercelEnv: string | undefined): string {
+  return vercelEnv === "production" ? "ras-data/" : "ras-data-preview/";
+}
+
+const DATA_PREFIX = dataPrefix(process.env.VERCEL_ENV);
 
 async function kvGet<T>(key: string): Promise<T | null> {
   try {
@@ -51,6 +57,7 @@ export type StoredAnnouncement = {
     | { type: "event"; month: string; day: string; location: string };
   order: number;
   createdAt: string;
+  archive?: ArchiveTarget;
 };
 
 export type StoredEvent = {
@@ -82,6 +89,7 @@ export type StoredPhoto = {
   caption: string;
   order: number;
   uploadedAt: string;
+  group?: string;
 };
 
 export type StoredMemorial = {
@@ -109,8 +117,10 @@ export type StoredNewsletter = {
 
 export type AuditEntry = {
   action: "create" | "update" | "delete";
-  resource: "announcements" | "events" | "directory" | "gallery" | "memorials";
+  resource: "announcements" | "events" | "directory" | "gallery" | "memorials" | "resources";
   userId: string;
+  source?: "panel" | "telegram";
+  actor?: string;
   detail: string;
   timestamp: string;
 };
@@ -148,6 +158,25 @@ export async function getMemorials(): Promise<StoredMemorial[] | null> {
 }
 export async function setMemorials(data: StoredMemorial[]): Promise<void> {
   await kvSet("memorials", data);
+}
+
+export type StoredResource = {
+  id: string;
+  categoryId: "ras" | "ftc" | "stc" | "laws";
+  title: string;
+  description: string;
+  type: "PDF" | "Image";
+  access: "public" | "member";
+  href: string;
+  date?: string;
+  addedAt: string;
+};
+
+export async function getResources(): Promise<StoredResource[] | null> {
+  return kvGet<StoredResource[]>("resources");
+}
+export async function setResources(data: StoredResource[]): Promise<void> {
+  await kvSet("resources", data);
 }
 
 export async function getNewsletters(): Promise<StoredNewsletter[] | null> {

@@ -6,6 +6,7 @@ import { X, ChevronLeft, ChevronRight, Pencil } from "lucide-react";
 import type { StoredPhoto } from "@/lib/kv";
 import AdminBottomSheet from "@/components/admin/AdminBottomSheet";
 import GalleryManager from "@/components/admin/GalleryManager";
+import { storedFirst } from "@/lib/merge";
 
 type Photo = { src: string; alt: string; caption: string; group?: string };
 
@@ -159,7 +160,12 @@ function nextLightboxIndex(i: number | null, total: number): number | null {
 }
 
 export default function GalleryClient({ kvPhotos, isAdmin }: Readonly<{ kvPhotos?: StoredPhoto[]; isAdmin?: boolean }>) {
-  const allPhotos: Photo[] = kvPhotos?.length ? kvPhotos : photos;
+  const allPhotos: Photo[] = storedFirst(
+    kvPhotos,
+    photos,
+    (p) => ({ src: p.src, alt: p.alt, caption: p.caption, group: p.group }),
+    (p) => p.uploadedAt,
+  );
   const displayItems = buildDisplayItems(allPhotos);
   const total = allPhotos.length;
 
