@@ -52,7 +52,7 @@ export const announcements: Announcement[] = [
     date: "December 2026",
     href: "/docs/quota-system-migrant-workers-jan-2027.pdf",
     actionLabel: "Download Quota System (PDF)",
-    preview: { type: "pdf", src: "/docs/quota-system-migrant-workers-jan-2027.pdf" },
+    preview: { type: "image", src: "/images/quota-launch-dec2026.jpg" },
   },
   {
     id: "ann-egm-thanks-nov2026",
