@@ -73,3 +73,15 @@ export const MemorialSchema = z.object({
   order: z.number(),
   createdAt: z.string(),
 });
+
+export const ResourceSchema = z.object({
+  id: z.string().min(1),
+  categoryId: z.enum(["ras", "ftc", "stc", "laws"]),
+  title: z.string().min(1).max(200),
+  description: z.string().min(1).max(1000),
+  type: z.enum(["PDF", "Image"]),
+  access: z.enum(["public", "member"]),
+  href: z.string().min(1),
+  date: z.string().max(100).optional(),
+  addedAt: z.string(),
+});

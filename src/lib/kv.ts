@@ -160,6 +160,25 @@ export async function setMemorials(data: StoredMemorial[]): Promise<void> {
   await kvSet("memorials", data);
 }
 
+export type StoredResource = {
+  id: string;
+  categoryId: "ras" | "ftc" | "stc" | "laws";
+  title: string;
+  description: string;
+  type: "PDF" | "Image";
+  access: "public" | "member";
+  href: string;
+  date?: string;
+  addedAt: string;
+};
+
+export async function getResources(): Promise<StoredResource[] | null> {
+  return kvGet<StoredResource[]>("resources");
+}
+export async function setResources(data: StoredResource[]): Promise<void> {
+  await kvSet("resources", data);
+}
+
 export async function getNewsletters(): Promise<StoredNewsletter[] | null> {
   return kvGet<StoredNewsletter[]>("newsletters");
 }
