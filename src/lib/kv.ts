@@ -4,7 +4,12 @@ import { put, list, del } from "@vercel/blob";
 // JSON data files are stored at ras-data/<key>.json in the Blob store.
 // Gallery images are stored at their own paths (handled by the gallery API route).
 
-const DATA_PREFIX = "ras-data/";
+// Only production touches live data; local and preview runs use a separate prefix.
+export function dataPrefix(vercelEnv: string | undefined): string {
+  return vercelEnv === "production" ? "ras-data/" : "ras-data-preview/";
+}
+
+const DATA_PREFIX = dataPrefix(process.env.VERCEL_ENV);
 
 async function kvGet<T>(key: string): Promise<T | null> {
   try {
