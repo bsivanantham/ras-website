@@ -1,4 +1,5 @@
 import { put, list, del } from "@vercel/blob";
+import type { ArchiveTarget } from "@/data/announcements";
 
 // Vercel Blob-backed key-value store.
 // JSON data files are stored at ras-data/<key>.json in the Blob store.
@@ -56,6 +57,7 @@ export type StoredAnnouncement = {
     | { type: "event"; month: string; day: string; location: string };
   order: number;
   createdAt: string;
+  archive?: ArchiveTarget;
 };
 
 export type StoredEvent = {

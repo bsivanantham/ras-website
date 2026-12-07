@@ -8,6 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { archivedAnnouncements, type Announcement, type ArchiveTarget } from "@/data/announcements";
+import { getAnnouncements } from "@/lib/kv";
 
 export const metadata: Metadata = {
   title: "Resources",
@@ -264,6 +265,7 @@ function ResourceCategory({ category, showAll }: Readonly<{ category: Category; 
 export default async function ResourcesPage() {
   const { userId } = await auth();
   const isLoggedIn = !!userId;
+  const storedAnnouncements = await getAnnouncements();
 
   return (
     <div className="flex flex-col">
@@ -295,7 +297,7 @@ export default async function ResourcesPage() {
       <section className="py-12 bg-[#EFF4FF]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
           {categories.map((category) => {
-            const resources = [...archivedAnnouncements(category.id, isLoggedIn).map(toResource), ...category.resources];
+            const resources = [...archivedAnnouncements(category.id, isLoggedIn, storedAnnouncements).map(toResource), ...category.resources];
             return resources.length > 0 && (
               <ResourceCategory key={category.id} category={{ ...category, resources }} showAll={isLoggedIn} />
             );

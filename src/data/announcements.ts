@@ -1,4 +1,7 @@
 import { CalendarDays, FileText, Gavel, Truck, Tag, CheckCircle, Star, PlayCircle } from "lucide-react";
+import { ICON_OPTIONS, BADGE_COLOURS } from "@/lib/iconMap";
+import type { StoredAnnouncement } from "@/lib/kv";
+import { storedFirst, visibleTo } from "@/lib/merge";
 
 export type Preview =
   | { type: "image"; src: string }
@@ -415,8 +418,29 @@ export const announcements: Announcement[] = [
 
 export const publicAnnouncements = announcements.filter((a) => a.access === "public");
 
+export function toAnnouncement(stored: StoredAnnouncement): Announcement {
+  return {
+    ...stored,
+    Icon: ICON_OPTIONS[stored.iconKey as keyof typeof ICON_OPTIONS] ?? FileText,
+    badgeColor: BADGE_COLOURS[stored.badgeColorKey] ?? "bg-blue-100 text-blue-700",
+  };
+}
+
+const newest = (s: StoredAnnouncement) => s.createdAt;
+
+// Stored (admin/bot) announcements above the built-in ones, filtered for this viewer.
+export function viewerList(stored: StoredAnnouncement[] | null | undefined, isLoggedIn: boolean): Announcement[] {
+  return storedFirst(visibleTo(stored, isLoggedIn), isLoggedIn ? announcements : publicAnnouncements, toAnnouncement, newest);
+}
+
 // Announcements tagged for `target` that are no longer in this viewer's carousel.
-export function archivedAnnouncements(target: ArchiveTarget, isLoggedIn: boolean): Announcement[] {
-  const shown = (isLoggedIn ? announcements : publicAnnouncements).slice(0, CAROUSEL_SIZE);
-  return announcements.filter((a) => a.archive === target && !shown.includes(a));
+export function archivedAnnouncements(
+  target: ArchiveTarget,
+  isLoggedIn: boolean,
+  stored?: StoredAnnouncement[] | null,
+): Announcement[] {
+  const shown = new Set(viewerList(stored, isLoggedIn).slice(0, CAROUSEL_SIZE).map((a) => a.id));
+  return storedFirst(stored, announcements, toAnnouncement, newest).filter(
+    (a) => a.archive === target && !shown.has(a.id),
+  );
 }

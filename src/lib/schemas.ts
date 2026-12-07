@@ -26,6 +26,7 @@ export const AnnouncementSchema = z.object({
   preview: PreviewSchema,
   order: z.number(),
   createdAt: z.string(),
+  archive: z.enum(["media", "ras", "ftc", "stc", "laws"]).optional(),
 });
 
 export const EventSchema = z.object({
