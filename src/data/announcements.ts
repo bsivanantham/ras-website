@@ -37,6 +37,21 @@ export const CAROUSEL_SIZE = 5;
 // Newest first. Public visitors see `access: "public"` only; signed-in members see all.
 export const announcements: Announcement[] = [
   {
+    id: "ann-retail-quota-dec2026",
+    access: "public",
+    archive: "ras",
+    badge: "Good News",
+    badgeColor: "bg-green-100 text-green-700",
+    Icon: CheckCircle,
+    title: "Retail GOP Quota Doubled After RAS Representation",
+    description:
+      "At the official launch of the National Employment Policy, the National Labour Migration Policy and the revised Quota System by the Ministry of Employment and Human Resource Planning, the retail GOP quota was doubled. RAS requested the increase during the quota presentation at the STC Conference Hall on 2 October 2026, formally submitted the request by email, and the RAS Executive Committee continued to follow up. Initially proposed → revised: Over the Counter 1 → 2 · Corner Shop 2 → 4 · Mini-market 3 → 6 · Supermarket 4 → 8. We sincerely thank the Ministry for considering our representation and addressing the concerns of retailers. The new Quota System (January 2027) and both national policies are available on our Resources page.",
+    date: "December 2026",
+    href: "/docs/quota-system-migrant-workers-jan-2027.pdf",
+    actionLabel: "Download Quota System (PDF)",
+    preview: { type: "pdf", src: "/docs/quota-system-migrant-workers-jan-2027.pdf" },
+  },
+  {
     id: "ann-egm-thanks-nov2026",
     access: "public",
     archive: "media",
