@@ -40,6 +40,21 @@ export const CAROUSEL_SIZE = 5;
 // Newest first. Public visitors see `access: "public"` only; signed-in members see all.
 export const announcements: Announcement[] = [
   {
+    id: "ann-ras-amsa-video-dec2026",
+    access: "public",
+    archive: "media",
+    badge: "RAS 🤝 AMSA",
+    badgeColor: "bg-purple-100 text-purple-700",
+    Icon: PlayCircle,
+    title: "RAS 🤝 AMSA Medical Centre — Health Benefits for RAS Members",
+    description:
+      "The Retailers Association of Seychelles and AMSA Medical Centre, Hassanali House, Victoria, are partnering for a healthier Seychelles. RAS Certified Members and GOP holders enjoy exclusive health benefits at AMSA Medical Centre. Members: sign in to see the full offer. Not a member yet? Join RAS to benefit.",
+    date: "December 2026",
+    href: null,
+    actionLabel: null,
+    preview: { type: "video", src: "/images/ras-amsa-dec2026.mp4" },
+  },
+  {
     id: "ann-retail-quota-dec2026",
     access: "public",
     archive: "ras",
@@ -131,7 +146,7 @@ export const announcements: Announcement[] = [
   },
   {
     id: "ann-amsa-offer-jul2026",
-    access: "public",
+    access: "member",
     archive: "ras",
     badge: "Member Benefit",
     badgeColor: "bg-purple-100 text-purple-700",
