@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { isAdmin } from "@/lib/admin";
 import { getAuditLog } from "@/lib/kv";
-import { Megaphone, Calendar, BookOpen, Image, Clock, User } from "lucide-react";
+import { Megaphone, Calendar, BookOpen, Image, Clock, User, BarChart3 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 const sections = [
@@ -11,6 +11,7 @@ const sections = [
   { href: "/admin/events", label: "Events", Icon: Calendar, desc: "Manage upcoming and past events shown in the member dashboard." },
   { href: "/admin/directory", label: "Directory", Icon: BookOpen, desc: "Add or update government and service provider contacts." },
   { href: "/admin/gallery", label: "Gallery", Icon: Image, desc: "Upload photos to the members-only gallery." },
+  { href: "/admin/analytics", label: "Analytics", Icon: BarChart3, desc: "Website visitors, page views, top pages and monthly history." },
 ];
 
 export default async function AdminPage() {

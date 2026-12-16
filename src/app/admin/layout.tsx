@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Megaphone, Calendar, BookOpen, Image, LayoutDashboard } from "lucide-react";
+import { Megaphone, Calendar, BookOpen, Image, LayoutDashboard, BarChart3 } from "lucide-react";
 
 const navItems = [
   { href: "/admin", label: "Dashboard", Icon: LayoutDashboard, exact: true },
@@ -7,6 +7,7 @@ const navItems = [
   { href: "/admin/events", label: "Events", Icon: Calendar },
   { href: "/admin/directory", label: "Directory", Icon: BookOpen },
   { href: "/admin/gallery", label: "Gallery", Icon: Image },
+  { href: "/admin/analytics", label: "Analytics", Icon: BarChart3 },
 ];
 
 export default function AdminLayout({ children }: Readonly<{ children: React.ReactNode }>) {
