@@ -71,6 +71,37 @@ const newsArticles = [
   },
 ];
 
+// Newest first. Videos live in public/images.
+const rasVideos: { src: string; poster?: string; title: string; description: string; date: string }[] = [
+  {
+    src: "/images/shop-safety-hygiene-dec2026.mp4",
+    poster: "/images/shop-safety-hygiene-dec2026-poster.jpg",
+    title: "Safe & Clean Shops — Fire Safety, First Aid and Daily Cleaning",
+    description: "Keep a fire extinguisher and first-aid kit in place and checked, and clean shelves, chillers and counters every day.",
+    date: "December 2026",
+  },
+  {
+    src: "/images/alcohol-id-hours-dec2026.mp4",
+    poster: "/images/alcohol-id-hours-dec2026-poster.jpg",
+    title: "Responsible Retailing — No Alcohol Under 18 & Alcohol Sales Hours",
+    description: "In doubt? We check ID. Alcohol sales hours: Mon–Thu 11:30 AM–9:00 PM · Fri 11:30 AM–11:00 PM · Sat 8:30 AM–11:00 PM · Sun 8:30 AM–9:00 PM.",
+    date: "December 2026",
+  },
+  {
+    src: "/images/no-single-cigarettes-dec2026.mp4",
+    poster: "/images/no-single-cigarettes-dec2026-poster.jpg",
+    title: "Responsible Retailing — No Single Cigarette Sales",
+    description: "Sell only full, sealed packets. Protect our youth.",
+    date: "December 2026",
+  },
+  {
+    src: "/images/celebration-jul2026.mp4",
+    title: "15 Years of RAS — Energy Saving Campaign",
+    description: "RAS marks 15 years of supporting retail businesses, with a focus on energy saving.",
+    date: "July 2026",
+  },
+];
+
 export default async function MediaPage() {
   const { userId } = await auth();
   const isLoggedIn = !!userId;
@@ -185,20 +216,18 @@ export default async function MediaPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="text-[#C9A227] text-sm font-semibold uppercase tracking-wider mb-2">Videos</p>
           <h2 className="text-2xl font-bold text-[#0D3572] mb-6">RAS Video Messages</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-2xl">
-            <div className="rounded-2xl border border-[#0D3572]/10 overflow-hidden shadow-sm bg-white">
-              {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
-              <video
-                src="/images/celebration-jul2026.mp4"
-                controls
-                playsInline
-                className="w-full block bg-black"
-              />
-              <div className="p-4">
-                <p className="font-bold text-[#0D3572] text-sm">15 Years of RAS — Energy Saving Campaign</p>
-                <p className="text-xs text-gray-400 mt-0.5">July 2026</p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            {rasVideos.map((v) => (
+              <div key={v.src} className="rounded-2xl border border-[#0D3572]/10 overflow-hidden shadow-sm bg-white">
+                {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
+                <video src={v.src} poster={v.poster} controls playsInline preload="metadata" className="w-full block bg-black" />
+                <div className="p-4">
+                  <p className="font-bold text-[#0D3572] text-sm">{v.title}</p>
+                  <p className="text-xs text-gray-500 mt-1">{v.description}</p>
+                  <p className="text-xs text-gray-400 mt-0.5">{v.date}</p>
+                </div>
               </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>

@@ -40,6 +40,21 @@ export const CAROUSEL_SIZE = 5;
 // Newest first. Public visitors see `access: "public"` only; signed-in members see all.
 export const announcements: Announcement[] = [
   {
+    id: "ann-responsible-retailing-dec2026",
+    access: "public",
+    // no archive: the videos are listed permanently on /media (RAS Video Messages)
+    badge: "Responsible Retailing",
+    badgeColor: "bg-red-100 text-red-700",
+    Icon: PlayCircle,
+    title: "Responsible Retailing — Protect Our Youth",
+    description:
+      "No alcohol sales to anyone under 18 — in doubt, we check ID. Alcohol sales hours: Monday–Thursday 11:30 AM–9:00 PM · Friday 11:30 AM–11:00 PM · Saturday 8:30 AM–11:00 PM · Sunday 8:30 AM–9:00 PM. Sell cigarettes only in full, sealed packets — no single cigarette sales. Watch all RAS awareness videos, including shop safety and daily hygiene, on our Media page. Together for a stronger retail sector.",
+    date: "December 2026",
+    href: "/media",
+    actionLabel: "Watch All Videos",
+    preview: { type: "video", src: "/images/alcohol-id-hours-dec2026.mp4" },
+  },
+  {
     id: "ann-ras-amsa-video-dec2026",
     access: "public",
     archive: "media",
