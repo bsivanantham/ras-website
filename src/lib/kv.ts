@@ -1,5 +1,6 @@
 import { put, list, del } from "@vercel/blob";
 import type { ArchiveTarget } from "@/data/announcements";
+import type { MonthStat } from "@/lib/analytics";
 
 // Vercel Blob-backed key-value store.
 // JSON data files are stored at ras-data/<key>.json in the Blob store.
@@ -177,6 +178,13 @@ export async function getResources(): Promise<StoredResource[] | null> {
 }
 export async function setResources(data: StoredResource[]): Promise<void> {
   await kvSet("resources", data);
+}
+
+export async function getAnalyticsHistory(): Promise<MonthStat[] | null> {
+  return kvGet<MonthStat[]>("analytics_monthly");
+}
+export async function setAnalyticsHistory(data: MonthStat[]): Promise<void> {
+  await kvSet("analytics_monthly", data);
 }
 
 export async function getNewsletters(): Promise<StoredNewsletter[] | null> {
