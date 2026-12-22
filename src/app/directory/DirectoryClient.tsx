@@ -391,6 +391,16 @@ export const providers: Provider[] = [
     email: "info@cbs.sc",
     phone: "+248 428 2000",
   },
+  {
+    id: "mofept-trade",
+    name: "Ministry of Finance, Economic Planning, Trade and Investment — Trade",
+    category: "Finance & Tax",
+    description: "Contact for trade matters affecting retailers. Senior Trade Officer: Yannick Robert.",
+    website: null,
+    websiteHref: null,
+    email: "yannick.robert@finance.gov.sc",
+    phone: "+248 438 2140",
+  },
 ];
 
 function ProviderCard({ provider }: Readonly<{ provider: Provider }>) {
