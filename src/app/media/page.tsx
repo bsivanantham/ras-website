@@ -74,6 +74,13 @@ const newsArticles = [
 // Newest first. Videos live in public/images.
 const rasVideos: { src: string; poster?: string; title: string; description: string; date: string }[] = [
   {
+    src: "/images/christmas-2026.mp4",
+    poster: "/images/christmas-2026-poster.jpg",
+    title: "Merry Christmas from RAS",
+    description: "Season's greetings to our members, retail staff, customers and everyone across Seychelles.",
+    date: "December 2026",
+  },
+  {
     src: "/images/shop-safety-hygiene-dec2026.mp4",
     poster: "/images/shop-safety-hygiene-dec2026-poster.jpg",
     title: "Safe & Clean Shops — Fire Safety, First Aid and Daily Cleaning",

@@ -40,6 +40,21 @@ export const CAROUSEL_SIZE = 5;
 // Newest first. Public visitors see `access: "public"` only; signed-in members see all.
 export const announcements: Announcement[] = [
   {
+    id: "ann-christmas-2026",
+    access: "public",
+    archive: "media",
+    badge: "Season's Greetings",
+    badgeColor: "bg-red-100 text-red-700",
+    Icon: Star,
+    title: "Merry Christmas from RAS!",
+    description:
+      "The Retailers Association of Seychelles extends its warmest wishes to our members, retail staff, customers, suppliers, business partners and everyone across Seychelles. May you and your loved ones enjoy a season of peace and joy. Fair Service to Our Nation.",
+    date: "Christmas 2026",
+    href: "/images/christmas-2026.mp4",
+    actionLabel: "Watch Christmas Video",
+    preview: { type: "image", src: "/images/christmas-2026.jpg" },
+  },
+  {
     id: "ann-responsible-retailing-dec2026",
     access: "public",
     // no archive: the videos are listed permanently on /media (RAS Video Messages)
